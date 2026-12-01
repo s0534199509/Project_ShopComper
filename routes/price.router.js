@@ -8,7 +8,7 @@ import {
   deletePrice,
 } from '../controllers/price.controller.js';
 import { validateBody } from '../middlewares/validatoloi.middleware.js';
-import { pricePostSchema, pricePatchSchema } from '../validations/price.validation.js' ;
+import { pricePostSchema, pricePatchSchema } from '../validations/Price.validation.js';
 import { auth,authAdmin } from '../middlewares/auth.middleware.js';
 
 
