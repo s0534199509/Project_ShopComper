@@ -7,27 +7,22 @@ import {
   patchChain,
   deleteChain,
 } from '../controllers/chain.controller.js';
-import { validateBody } from '../middlewares/custom.middleware.js';
+import { validateBody } from '../middlewares/validatoloi.middleware.js';
 import { chainPostSchema, chainPatchSchema } from '../validations/chain.validation.js';
+import { auth,authAdmin } from '../middlewares/auth.middleware.js';
 
 const router = Router();
 
-// שליפת כל רשתות השיווק
 router.get('/', getAllChains);
 
-// שליפת רשת שיווק ספציפית לפי מזהה
 router.get('/:id', getChainById);
 
-// יצירת רשת שיווק חדשה (כולל בדיקת תקינות מלאה)
-router.post('/', validateBody(chainPostSchema), createChain);
+router.post('/', auth, authAdmin, validateBody(chainPostSchema), createChain);
 
-// עדכון מלא של רשת שיווק
-router.put('/:id', validateBody(chainPostSchema), updateChain);
+router.put('/:id', auth, authAdmin, validateBody(chainPostSchema), updateChain);
 
-// עדכון חלקי של רשת שיווק (כולל בדיקת תקינות חלקית)
-router.patch('/:id', validateBody(chainPatchSchema), patchChain);
+router.patch('/:id', auth, authAdmin, validateBody(chainPatchSchema), patchChain);
 
-// מחיקת רשת שיווק
-router.delete('/:id', deleteChain);
+router.delete('/:id', auth, authAdmin, deleteChain);
 
 export default router;

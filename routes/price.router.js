@@ -7,27 +7,23 @@ import {
   patchPrice,
   deletePrice,
 } from '../controllers/price.controller.js';
-import { validateBody } from '../middlewares/custom.middleware.js';
+import { validateBody } from '../middlewares/validatoloi.middleware.js';
 import { pricePostSchema, pricePatchSchema } from '../validations/price.validation.js' ;
+import { auth,authAdmin } from '../middlewares/auth.middleware.js';
+
 
 const router = Router();
 
-// שליפת כל המחירונים
 router.get('/', getAllPrices);
 
-// שליפת מחירון ספציפי לפי מזהה
 router.get('/:id', getPriceById);
 
-// יצירת מחירון חדש (כולל בדיקת תקינות מלאה)
-router.post('/', validateBody(pricePostSchema), createPrice);
+router.post('/', auth, authAdmin, validateBody(pricePostSchema), createPrice);
 
-// עדכון מלא של מחירון
-router.put('/:id', validateBody(pricePostSchema), updatePrice);
+router.put('/:id', auth, authAdmin, validateBody(pricePostSchema), updatePrice);
 
-// עדכון חלקי של מחירון (כולל בדיקת תקינות חלקית)
-router.patch('/:id', validateBody(pricePatchSchema), patchPrice);
+router.patch('/:id', auth, authAdmin, validateBody(pricePatchSchema), patchPrice);
 
-// מחיקת מחירון
-router.delete('/:id', deletePrice);
+router.delete('/:id', auth, authAdmin, deletePrice);
 
 export default router;
