@@ -9,6 +9,8 @@ import {
 } from '../controllers/price.controller.js';
 import { validateBody } from '../middlewares/validatoloi.middleware.js';
 import { pricePostSchema, pricePatchSchema } from '../validations/price.validation.js' ;
+import { auth,authAdmin } from '../middlewares/auth.middleware.js';
+
 
 const router = Router();
 
@@ -16,12 +18,12 @@ router.get('/', getAllPrices);
 
 router.get('/:id', getPriceById);
 
-router.post('/', validateBody(pricePostSchema), createPrice);
+router.post('/', auth, authAdmin, validateBody(pricePostSchema), createPrice);
 
-router.put('/:id', validateBody(pricePostSchema), updatePrice);
+router.put('/:id', auth, authAdmin, validateBody(pricePostSchema), updatePrice);
 
-router.patch('/:id', validateBody(pricePatchSchema), patchPrice);
+router.patch('/:id', auth, authAdmin, validateBody(pricePatchSchema), patchPrice);
 
-router.delete('/:id', deletePrice);
+router.delete('/:id', auth, authAdmin, deletePrice);
 
 export default router;

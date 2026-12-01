@@ -6,13 +6,14 @@ import {
   addToCart, 
   removeFromCart 
 } from '../controllers/cart.controller.js';
+import { auth } from '../middlewares/auth.middleware.js';
 
 const router = express.Router();
 
-router.get('/:userId', getCart);
+router.get('/', auth, getCart);
 
-router.post('/', validateBody(addToCartSchema), addToCart);
+router.post('/', auth, validateBody(addToCartSchema), addToCart);
 
-router.delete('/item', validateBody(removeFromCartSchema), removeFromCart);
+router.delete('/item', auth, validateBody(removeFromCartSchema), removeFromCart);
 
 export default router;

@@ -7,11 +7,11 @@ const mongoIdSchema = Joi.string().hex().length(24).messages({
 });
 
 export const addToCartSchema = Joi.object({
-  userId: mongoIdSchema.required().messages({
-    'any.required': 'Please provide a user ID'
-  }),
   productId: mongoIdSchema.required().messages({
     'any.required': 'Please provide a product ID'
+  }),
+  chainId: mongoIdSchema.required().messages({
+    'any.required': 'Please provide a chain ID'
   }),
   quantity: Joi.number().integer().min(1).default(1).messages({
     'number.base': 'Quantity must be a number',
@@ -20,9 +20,6 @@ export const addToCartSchema = Joi.object({
 });
 
 export const removeFromCartSchema = Joi.object({
-  userId: mongoIdSchema.required().messages({
-    'any.required': 'Please provide a user ID'
-  }),
   productId: mongoIdSchema.required().messages({
     'any.required': 'Please provide a product ID to remove'
   })
