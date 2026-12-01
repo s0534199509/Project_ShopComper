@@ -8,7 +8,8 @@ import {
   deleteChain,
 } from '../controllers/chain.controller.js';
 import { validateBody } from '../middlewares/validatoloi.middleware.js';
-import { chainPostSchema, chainPatchSchema } from '../validations/chain.validation.js';
+
+import { chainPostSchema, chainPatchSchema } from '../validations/Chain.validation.js';
 import { auth,authAdmin } from '../middlewares/auth.middleware.js';
 
 const router = Router();
