@@ -1,34 +1,37 @@
 import Joi from 'joi';
 
 const mongoIdSchema = Joi.string().hex().length(24).messages({
-  'string.hex': 'ID must be a valid hexadecimal string',
-  'string.length': 'ID must be exactly 24 characters long',
-  'string.base': 'ID must be a string'
+  'string.hex': 'מזהה חייב להיות בפורמט הקסדצימלי תקין',
+  'string.length': 'מזהה חייב להיות באורך 24 תווים',
+  'string.base': 'מזהה חייב להיות מחרוזת'
 });
 
 export const pricePostSchema = Joi.object({
   price: Joi.number().min(0).required().messages({
-    'number.base': 'Price must be a number',
-    'number.min': 'Price must be greater than or equal to 0',
-    'any.required': 'Price is required'
+    'number.base': 'מחיר חייב להיות מספר',
+    'number.min': 'מחיר חייב להיות מספר חיובי',
+    'any.required': 'מחיר הוא שדה חובה'
   }),
   productId: mongoIdSchema.required().messages({
-    'any.required': 'Please provide a product ID'
+    'any.required': 'נא לספק מזהה מוצר'
   }),
   chain: mongoIdSchema.required().messages({
-    'any.required': 'Please provide a chain ID'
+    'any.required': 'נא לספק מזהה רשת'
   }),
   inStock: Joi.boolean().default(true).messages({
-    'boolean.base': 'In-stock status must be a boolean'
+    'boolean.base': 'שדה במלאי חייב להיות מסוג בוליאני'
   })
 });
 
+// סכמה לבדיקת תקינות בעדכון חלקי (PATCH) - למשל עדכון מחיר או מלאי בלבד
 export const pricePatchSchema = Joi.object({
   price: Joi.number().min(0).messages({
-    'number.base': 'Price must be a number',
-    'number.min': 'Price must be greater than or equal to 0'
+    'number.base': 'מחיר חייב להיות מספר',
+    'number.min': 'מחיר חייב להיות מספר חיובי'
   }),
+  product: mongoIdSchema,
+  chain: mongoIdSchema,
   inStock: Joi.boolean().messages({
-    'boolean.base': 'In-stock status must be a boolean'
+    'boolean.base': 'שדה במלאי חייב להיות מסוג בוליאני'
   })
 });

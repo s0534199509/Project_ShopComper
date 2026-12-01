@@ -4,7 +4,7 @@ import { AppError } from '../utils/appErrors.js';
 
 export const getCart = async (req, res, next) => {
   try {
-    const cart = await Cart.findOne({ user: req.params.userId })
+    const cart = await Cart.findOne({ user: req.userData.userId })
       .populate('chain')
       .populate('items.product');
 
@@ -46,7 +46,8 @@ export const getCart = async (req, res, next) => {
 
 export const addToCart = async (req, res, next) => {
   try {
-    const { userId, productId, chainId, quantity = 1 } = req.body;
+    const { productId, chainId, quantity = 1 } = req.body;
+    const userId = req.userData.userId;
     
     let cart = await Cart.findOne({ user: userId });
     if (!cart) {
@@ -72,8 +73,8 @@ export const addToCart = async (req, res, next) => {
 
 export const removeFromCart = async (req, res, next) => {
   try {
-    const { userId, productId } = req.body;
-    const cart = await Cart.findOne({ user: userId });
+    const { productId } = req.body;
+    const cart = await Cart.findOne({ user: req.userData.userId });
     
     if (!cart) {
       throw new AppError('Cart not found', 404, 'Not Found');
