@@ -18,7 +18,7 @@ The project follows a lightweight MVC-style structure:
 | `utils/` | Shared utilities, including the custom application error type (`AppError`). |
 | `config/` | Runtime configuration such as the MongoDB connection in `db.js`. |
 
-`app.js` configures Express, connects to MongoDB, registers middleware and resource routers, and starts the server.
+`app.js` configures Express and registers middleware and resource routers. When run directly, it connects to MongoDB and starts the server.
 
 ## Database and Relationships
 
@@ -46,3 +46,17 @@ When changing these relationships, keep model schemas, validation schemas, contr
 - Use lowercase file names with dot-separated roles, for example `product.controller.js` and `cart.validation.js`. Match import paths exactly, including letter case.
 - When adding or changing a resource, update its related model, controller, router, and Joi validation as needed.
 - Do not add credentials or local environment values to source files. Configure environment-specific settings through environment variables.
+
+## Mandatory Testing Requirements
+
+- Every new or modified function, validation schema, controller, middleware, or HTTP route MUST have corresponding unit or integration tests under `tests/`.
+- Write tests with Node's built-in `node:test` and `node:assert/strict`. Mock database operations when needed; tests MUST NOT require a live database connection.
+- Tests MUST cover valid inputs and happy paths, as well as relevant edge cases and errors, including invalid data, missing fields, mocked database failures, and applicable HTTP `400`, `401`, `403`, and `404` responses.
+- Run `node --test` after every code change and before every commit. If any test fails, DO NOT commit until all tests pass.
+
+## Mandatory Code, Security, and Git Rules
+
+- Write all code, comments, error messages, and test assertions strictly in English. Do not add Hebrew comments or strings to code files.
+- Never trust user IDs or roles supplied directly by a client. Derive authenticated identity and roles only from the verified JWT in the `Authorization` header.
+- Never commit directly to `main`. Work on a separate feature branch and merge changes through a Pull Request.
+- Never commit `.env` files or secret credentials. Manage environment configuration through `config/env.js` and environment variables; do not hardcode secrets.
